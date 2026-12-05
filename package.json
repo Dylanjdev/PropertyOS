@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "deploy": "npm run build && cf deploy dist",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "npm run build && cf previews deploy dist --preview-name preview",
+    "preview:local": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
